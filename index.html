@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demo segura: Riesgos de QR</title>
+  <style>
+    body{font-family:system-ui,Arial;max-width:720px;margin:2rem auto;padding:1rem}
+    h1{font-size:1.4rem}
+    .card{border:1px solid #ddd;padding:1rem;border-radius:8px;margin-top:1rem}
+    button{padding:0.6rem 1rem;border-radius:6px;border:1px solid #444;background:white}
+  </style>
+</head>
+<body>
+  <h1>Seguridad con códigos QR — demostración segura</h1>
+  <div class="card">
+    <p>Antes de escanear QR: verifica la fuente, mira la URL y no instales nada raro.</p>
+
+    <h2>¿Quieres probar una vibración de ejemplo?</h2>
+    <p>Esta demo <strong>no</strong> hará nada sin que pulses el botón. Si la tocas, tu teléfono vibrará un poco para que veas cómo se siente.</p>
+    <button id="vib">Presiona para probar la vibración</button>
+    <p id="status" style="margin-top:.5rem;color:#666"></p>
+  </div>
+
+  <div class="card">
+    <h2>Consejos rápidos</h2>
+    <ul>
+      <li>Haz que la cámara muestre la URL antes de abrirla (la mayoría de cámaras lo hacen).</li>
+      <li>No confirmes pagos ni ingreses datos personales si no estás segura de la página.</li>
+      <li>Evita escanear QR pegados en lugares públicos sin comprobar su origen.</li>
+      <li>Usa un lector de QR que muestre la URL y permita copiarla sin abrirla automáticamente.</li>
+    </ul>
+  </div>
+
+  <script>
+    const btn = document.getElementById('vib')
+    const status = document.getElementById('status')
+    btn.addEventListener('click', () => {
+      // Pedimos confirmación explícita antes de vibrar
+      if (!confirm('¿Confirmas que quieres recibir una vibración de prueba?')) {
+        status.textContent = 'Cancelado por el usuario.'
+        return
+      }
+      // Vibración: sólo si el navegador/ dispositivo la soporta
+      if (navigator.vibrate) {
+        // patrón: vibrar 200ms, pausa 100ms, vibrar 150ms
+        navigator.vibrate([200,100,150])
+        status.textContent = 'Se envió la vibración de prueba (si tu teléfono la soporta).'
+      } else {
+        status.textContent = 'Tu navegador o dispositivo no soporta la API de vibración.'
+      }
+    })
+  </script>
+</body>
+</html>
