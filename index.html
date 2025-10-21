@@ -5,26 +5,44 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Demo segura: Riesgos de QR</title>
   <style>
-    body{font-family:system-ui,Arial;max-width:720px;margin:2rem auto;padding:1rem}
-    h1{font-size:1.4rem}
-    .card{border:1px solid #ddd;padding:1rem;border-radius:8px;margin-top:1rem}
-    button{padding:0.6rem 1rem;border-radius:6px;border:1px solid #444;background:white}
+    body{
+      font-family:system-ui,Arial;
+      max-width:720px;
+      margin:2rem auto;
+      padding:1rem;
+      min-height:100vh;          /* ✅ hace que ocupe toda la pantalla */
+      display:flex;             /* ✅ permite centrar */
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      user-select:none;         /* evita selección accidental */
+    }
+    .card{
+      border:1px solid #ddd;
+      padding:1rem;
+      border-radius:8px;
+      margin-top:1rem;
+    }
   </style>
 </head>
 <body>
-  <h1>No abras QR no conoces — demostración segura</h1>
+  <h1>No abras QR que no conoces — demostración segura</h1>
   <div class="card">
     <p>Antes de escanear QR: verifica la fuente, mira la URL y no instales nada raro.</p>
   </div>
 
   <script>
-    document.body.addEventListener('click', () => {
+    document.body.addEventListener('touchstart', activar, { once: true });
+    document.body.addEventListener('click', activar, { once: true });
+
+    function activar(){
       if (navigator.vibrate) {
         setInterval(() => {
-          navigator.vibrate(200); // vibra 200ms
-        }, 500); // cada 500ms (medio segundo)
+          navigator.vibrate(200);
+        }, 500);
       }
-    }, { once: true });
+    }
   </script>
 </body>
 </html>
